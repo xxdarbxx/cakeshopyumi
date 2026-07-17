@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders — Yumi's Cake Shop Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <style>
+    .order-item-row { display: grid; grid-template-columns: 2fr 70px 100px 100px 34px; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .order-item-row .subtotal-cell { font-size: 0.86rem; font-weight: 600; text-align: right; }
+    .order-total-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-weight: 700; }
+  </style>
+  <script>
+    (function () {
+      var stored = localStorage.getItem('yumi-theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body class="admin-body">
+  <div class="admin-shell" id="admin-shell-root">
+    <main class="admin-content">
+      <div class="page-head">
+        <div><h2 style="font-size:1.6rem">Orders</h2><p>Track and manage every booking and order.</p></div>
+        <button class="btn btn-primary" id="add-btn"><span id="icon-plus"></span> Add Order</button>
+      </div>
+      <div id="table-root"></div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="order-modal">
+    <div class="modal" style="max-width:660px">
+      <div class="modal-header">
+        <h3 id="modal-title" style="font-size:1.1rem">Add Order</h3>
+        <button class="btn-icon btn-ghost" data-modal-close><span id="icon-close"></span></button>
+      </div>
+      <div class="modal-body">
+        <form id="order-form">
+          <input type="hidden" name="id" />
+          <div class="form-row-2">
+            <div class="field">
+              <label for="ord-customer">Customer</label>
+              <select class="select" id="ord-customer" name="customer_id"></select>
+            </div>
+            <div class="field">
+              <label for="ord-status">Status</label>
+              <select class="select" id="ord-status" name="status">
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="preparing">Preparing</option>
+                <option value="ready">Ready</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="ord-date">Order Date</label>
+              <input class="input" id="ord-date" name="order_date" type="date" />
+            </div>
+            <div class="field">
+              <label for="ord-fulfillment">Fulfillment Date</label>
+              <input class="input" id="ord-fulfillment" name="fulfillment_date" type="date" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Items</label>
+            <div id="order-items-list" style="margin-top:8px"></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="add-item-btn"><span id="icon-add-item"></span> Add Item</button>
+            <div class="order-total-row"><span>Total</span><span id="order-total">₱0.00</span></div>
+          </div>
+
+          <div class="field">
+            <label for="ord-notes">Notes</label>
+            <textarea class="textarea" id="ord-notes" name="notes" style="min-height:60px"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" id="save-btn">Save Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/modules/orders.js"></script>
+</body>
+</html>

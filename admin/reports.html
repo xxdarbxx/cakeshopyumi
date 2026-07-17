@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports — Yumi's Cake Shop Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script>
+    (function () {
+      var stored = localStorage.getItem('yumi-theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body class="admin-body">
+  <div class="admin-shell" id="admin-shell-root">
+    <main class="admin-content">
+      <div class="page-head">
+        <div><h2 style="font-size:1.6rem">Reports</h2><p>Sales performance and exportable data.</p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-secondary btn-sm" id="export-orders"><span id="icon-dl-1"></span> Export Orders</button>
+          <button class="btn btn-secondary btn-sm" id="export-customers"><span id="icon-dl-2"></span> Export Customers</button>
+          <button class="btn btn-secondary btn-sm" id="export-products"><span id="icon-dl-3"></span> Export Products</button>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:24px">
+        <div class="card stat-card">
+          <div class="stat-card-head"><span class="stat-icon" style="background:var(--purple-50);color:var(--purple-600)" id="icon-stat-1"></span></div>
+          <div class="stat-value" id="stat-total-revenue">–</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-card-head"><span class="stat-icon" style="background:var(--purple-50);color:var(--purple-600)" id="icon-stat-2"></span></div>
+          <div class="stat-value" id="stat-avg-order">–</div>
+          <div class="stat-label">Average Order Value</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-card-head"><span class="stat-icon" style="background:var(--purple-50);color:var(--purple-600)" id="icon-stat-3"></span></div>
+          <div class="stat-value" id="stat-completed">–</div>
+          <div class="stat-label">Completed Orders</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-card-head"><span class="stat-icon" style="background:var(--purple-50);color:var(--purple-600)" id="icon-stat-4"></span></div>
+          <div class="stat-value" id="stat-repeat">–</div>
+          <div class="stat-label">Returning Customers</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card chart-card">
+          <div class="chart-card-head"><h3>Revenue by Month</h3></div>
+          <div class="chart-canvas-wrap"><canvas id="chart-monthly"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <div class="chart-card-head"><h3>Top Products by Revenue</h3></div>
+          <div class="chart-canvas-wrap"><canvas id="chart-top-products"></canvas></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <script type="module" src="js/modules/reports.js"></script>
+</body>
+</html>

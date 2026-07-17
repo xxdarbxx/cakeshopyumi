@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overview — Yumi's Cake Shop Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script>
+    (function () {
+      var stored = localStorage.getItem('yumi-theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body class="admin-body">
+  <div class="admin-shell" id="admin-shell-root">
+    <main class="admin-content">
+      <div class="page-head">
+        <div>
+          <h2 style="font-size:1.6rem">Welcome back<span id="welcome-name"></span></h2>
+          <p>Here's what's happening at Yumi's Cake Shop today.</p>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:24px">
+        <div class="card stat-card">
+          <div class="stat-card-head"><span class="stat-icon" style="background:var(--purple-50);color:var(--purple-600)" id="icon-stat-revenue"></span></div>
+          <div class="stat-value" id="stat-revenue">–</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-card-head"><span class="stat-icon" style="background:var(--purple-50);color:var(--purple-600)" id="icon-stat-orders"></span></div>
+          <div class="stat-value" id="stat-orders">–</div>
+          <div class="stat-label">Total Orders</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-card-head"><span class="stat-icon" style="background:var(--purple-50);color:var(--purple-600)" id="icon-stat-customers"></span></div>
+          <div class="stat-value" id="stat-customers">–</div>
+          <div class="stat-label">Total Customers</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-card-head"><span class="stat-icon" style="background:var(--purple-50);color:var(--purple-600)" id="icon-stat-products"></span></div>
+          <div class="stat-value" id="stat-products">–</div>
+          <div class="stat-label">Active Products</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px">
+        <div class="card chart-card">
+          <div class="chart-card-head"><h3>Revenue (Last 7 Days)</h3></div>
+          <div class="chart-canvas-wrap"><canvas id="chart-revenue"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <div class="chart-card-head"><h3>Orders by Status</h3></div>
+          <div class="chart-canvas-wrap"><canvas id="chart-status"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:24px">
+        <div class="chart-card-head"><h3>Recent Activity</h3></div>
+        <div class="activity-list" id="recent-activity">
+          <div class="skeleton" style="height:56px;margin-bottom:10px"></div>
+          <div class="skeleton" style="height:56px;margin-bottom:10px"></div>
+          <div class="skeleton" style="height:56px"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <script type="module">
+    import { mountAdminShell } from './js/shell.js';
+    import { initOverview } from './js/modules/overview.js';
+
+    (async () => {
+      const auth = await mountAdminShell('Overview');
+      if (!auth) return;
+      const firstName = (auth.profile?.full_name || auth.user.email).split(' ')[0];
+      document.getElementById('welcome-name').textContent = `, ${firstName}`;
+      initOverview();
+    })();
+  </script>
+</body>
+</html>

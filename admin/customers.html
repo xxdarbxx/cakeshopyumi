@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customers — Yumi's Cake Shop Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script>
+    (function () {
+      var stored = localStorage.getItem('yumi-theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body class="admin-body">
+  <div class="admin-shell" id="admin-shell-root">
+    <main class="admin-content">
+      <div class="page-head">
+        <div><h2 style="font-size:1.6rem">Customers</h2><p>Everyone who has ordered from Yumi's Cake Shop.</p></div>
+        <button class="btn btn-primary" id="add-btn"><span id="icon-plus"></span> Add Customer</button>
+      </div>
+      <div id="table-root"></div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="customer-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title" style="font-size:1.1rem">Add Customer</h3>
+        <button class="btn-icon btn-ghost" data-modal-close><span id="icon-close"></span></button>
+      </div>
+      <div class="modal-body">
+        <form id="customer-form">
+          <input type="hidden" name="id" />
+          <div class="field" data-field="full_name">
+            <label for="cust-name">Full Name</label>
+            <input class="input" id="cust-name" name="full_name" required />
+            <span class="field-error"></span>
+          </div>
+          <div class="form-row-2">
+            <div class="field" data-field="email">
+              <label for="cust-email">Email</label>
+              <input class="input" id="cust-email" name="email" type="email" />
+              <span class="field-error"></span>
+            </div>
+            <div class="field">
+              <label for="cust-phone">Phone</label>
+              <input class="input" id="cust-phone" name="phone" type="tel" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="cust-address">Address</label>
+            <textarea class="textarea" id="cust-address" name="address" style="min-height:70px"></textarea>
+          </div>
+          <div class="field">
+            <label for="cust-notes">Notes</label>
+            <textarea class="textarea" id="cust-notes" name="notes" style="min-height:70px" placeholder="Allergies, preferences, etc."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" id="save-btn">Save Customer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/modules/customers.js"></script>
+</body>
+</html>

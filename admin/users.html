@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users — Yumi's Cake Shop Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script>
+    (function () {
+      var stored = localStorage.getItem('yumi-theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body class="admin-body">
+  <div class="admin-shell" id="admin-shell-root">
+    <main class="admin-content">
+      <div class="page-head">
+        <div>
+          <h2 style="font-size:1.6rem">Users</h2>
+          <p>Staff accounts with dashboard access. New logins are created in the <a href="https://supabase.com/dashboard" target="_blank" rel="noopener" class="link-sweep">Supabase Dashboard</a> (Authentication → Users) — this page manages their name and role.</p>
+        </div>
+      </div>
+      <div id="table-root"></div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="user-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem">Edit User</h3>
+        <button class="btn-icon btn-ghost" data-modal-close><span id="icon-close"></span></button>
+      </div>
+      <div class="modal-body">
+        <form id="user-form">
+          <input type="hidden" name="id" />
+          <div class="field">
+            <label for="user-email">Email</label>
+            <input class="input" id="user-email" type="email" disabled />
+          </div>
+          <div class="field" data-field="full_name">
+            <label for="user-name">Full Name</label>
+            <input class="input" id="user-name" name="full_name" required />
+            <span class="field-error"></span>
+          </div>
+          <div class="field">
+            <label for="user-role">Role</label>
+            <select class="select" id="user-role" name="role">
+              <option value="staff">Staff</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" id="save-btn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/modules/users.js"></script>
+</body>
+</html>

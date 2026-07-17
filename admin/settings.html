@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Yumi's Cake Shop Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script>
+    (function () {
+      var stored = localStorage.getItem('yumi-theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body class="admin-body">
+  <div class="admin-shell" id="admin-shell-root">
+    <main class="admin-content">
+      <div class="page-head"><div><h2 style="font-size:1.6rem">Account Settings</h2><p>Update your profile details and password.</p></div></div>
+
+      <div class="grid-2">
+        <div class="card" style="padding:28px">
+          <h3 style="margin-bottom:20px">Profile</h3>
+          <div class="upload-dropzone" id="avatar-dropzone" style="max-width:160px;margin-bottom:20px">
+            <img id="avatar-preview" class="upload-preview" style="display:none;aspect-ratio:1;max-width:120px;margin-inline:auto" />
+            <span id="icon-upload"></span>
+            <p style="font-size:0.82rem;margin-top:8px">Click to upload avatar</p>
+            <input type="file" id="avatar-input" accept="image/*" hidden />
+          </div>
+          <form id="profile-form">
+            <div class="field">
+              <label for="settings-name">Full Name</label>
+              <input class="input" id="settings-name" name="full_name" type="text" required />
+            </div>
+            <div class="field">
+              <label for="settings-email">Email</label>
+              <input class="input" id="settings-email" type="email" disabled />
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </form>
+        </div>
+
+        <div class="card" style="padding:28px">
+          <h3 style="margin-bottom:20px">Change Password</h3>
+          <form id="password-form">
+            <div class="field" data-field="password">
+              <label for="settings-password">New Password</label>
+              <input class="input" id="settings-password" name="password" type="password" placeholder="At least 6 characters" required />
+              <span class="field-error"></span>
+            </div>
+            <div class="field" data-field="confirm">
+              <label for="settings-confirm">Confirm Password</label>
+              <input class="input" id="settings-confirm" name="confirm" type="password" required />
+              <span class="field-error"></span>
+            </div>
+            <button type="submit" class="btn btn-secondary">Update Password</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script type="module">
+    import { supabase } from '../js/supabaseClient.js';
+    import { mountAdminShell } from './js/shell.js';
+    import { uploadImage, initDropzone } from './js/uploads.js';
+    import { logActivity } from './js/activityLog.js';
+    import { validateForm, validators } from '../js/utils/validation.js';
+    import { icons } from '../js/utils/icons.js';
+    import { showToast } from '../js/components/toast.js';
+    import { STORAGE_BUCKETS } from '../js/config.js';
+
+    document.getElementById('icon-upload').innerHTML = icons.upload;
+
+    let currentUserId, pendingAvatarFile;
+
+    (async () => {
+      const auth = await mountAdminShell('Settings');
+      if (!auth) return;
+      currentUserId = auth.user.id;
+      document.getElementById('settings-name').value = auth.profile?.full_name || '';
+      document.getElementById('settings-email').value = auth.user.email;
+      if (auth.profile?.avatar_url) {
+        const preview = document.getElementById('avatar-preview');
+        preview.src = auth.profile.avatar_url;
+        preview.style.display = 'block';
+      }
+    })();
+
+    initDropzone(
+      document.getElementById('avatar-dropzone'),
+      document.getElementById('avatar-input'),
+      document.getElementById('avatar-preview'),
+      (file) => { pendingAvatarFile = file; }
+    );
+
+    document.getElementById('profile-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const updates = { full_name: document.getElementById('settings-name').value.trim() };
+      if (pendingAvatarFile) {
+        try {
+          updates.avatar_url = await uploadImage(pendingAvatarFile, STORAGE_BUCKETS.avatars, currentUserId);
+        } catch (err) {
+          showToast('Avatar upload failed: ' + err.message, 'error');
+          return;
+        }
+      }
+      const { error } = await supabase.from('profiles').update(updates).eq('id', currentUserId);
+      if (error) { showToast('Could not save profile: ' + error.message, 'error'); return; }
+      await logActivity('update', 'profile', currentUserId, 'Updated profile settings');
+      showToast('Profile updated.', 'success');
+    });
+
+    document.getElementById('password-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const isValid = validateForm(form, {
+        password: [validators.required, validators.minLength(6)],
+        confirm: [validators.required],
+      });
+      if (!isValid) return;
+      if (form.password.value !== form.confirm.value) {
+        showToast('Passwords do not match.', 'error');
+        return;
+      }
+      const { error } = await supabase.auth.updateUser({ password: form.password.value });
+      if (error) { showToast('Could not update password: ' + error.message, 'error'); return; }
+      showToast('Password updated.', 'success');
+      form.reset();
+    });
+  </script>
+</body>
+</html>

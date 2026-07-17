@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yumi's Cake Shop — Custom Cakes &amp; Pastries in Parañaque</title>
+  <meta name="description" content="Yumi's Cake Shop crafts custom celebration cakes, cupcakes, and pastries in Multinational Village, Parañaque City. Order online or visit us today." />
+  <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/public.css" />
+  <script>
+    // Set theme before first paint to avoid a flash of the wrong theme.
+    (function () {
+      var stored = localStorage.getItem('yumi-theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container">
+      <a href="#top" class="brand">
+        <img src="images/icons/logo-mark.svg" alt="" width="36" height="36" />
+        Yumi's Cake Shop
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode"></button>
+        <a href="#contact" class="btn btn-primary btn-sm">Order Now</a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">✨ Freshly baked, daily</span>
+          <h1>Cakes made for your <span class="text-gradient">sweetest</span> moments.</h1>
+          <p>Custom celebration cakes, cupcakes, and pastries — handcrafted in small batches at our Parañaque kitchen and delivered with love.</p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Browse the Menu</a>
+            <a href="#contact" class="btn btn-secondary">Book a Custom Cake</a>
+          </div>
+          <div class="hero-stats">
+            <div><div class="stat-value">500+</div><div class="stat-label">Cakes delivered</div></div>
+            <div><div class="stat-value">4.9★</div><div class="stat-label">Average rating</div></div>
+            <div><div class="stat-value">7+</div><div class="stat-label">Years baking</div></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-blob b1 float"></div>
+          <div class="hero-blob b2 float-alt"></div>
+          <div class="hero-cake-card"></div>
+          <div class="hero-chip glass card float" style="--delay:200ms">
+            <span class="chip-icon"></span>
+            <span><strong>Order Confirmed</strong><span>Ready in 3 days</span></span>
+          </div>
+          <div class="hero-chip glass card float-alt" style="--delay:400ms">
+            <span class="chip-icon"></span>
+            <span><strong>4.9 / 5.0</strong><span>120+ reviews</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about">
+      <div class="container about-inner">
+        <div class="about-visual" data-reveal="scale">
+          <div class="swatch" style="background:linear-gradient(135deg,#7c3aed,#c026d3)"></div>
+          <div class="swatch" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)"></div>
+          <div class="swatch" style="background:linear-gradient(135deg,#a855f7,#7c3aed)"></div>
+          <div class="swatch" style="background:linear-gradient(135deg,#c026d3,#e879f9)"></div>
+        </div>
+        <div>
+          <span class="eyebrow" data-reveal="up">Our Story</span>
+          <h2 data-reveal="up" style="--delay:60ms">Baked with care in the heart of Parañaque</h2>
+          <p data-reveal="up" style="--delay:120ms">What started as a home kitchen on Sampaguita Street has grown into a beloved neighborhood cake shop — but our approach hasn't changed. Every cake is baked fresh to order, decorated by hand, and finished the same day it's picked up or delivered.</p>
+          <ul class="about-list">
+            <li data-reveal="left" style="--delay:180ms"><span class="check">✓</span><span>Made-to-order with real butter, fresh eggs, and no preservatives.</span></li>
+            <li data-reveal="left" style="--delay:240ms"><span class="check">✓</span><span>Custom flavors and designs for weddings, birthdays, and milestones.</span></li>
+            <li data-reveal="left" style="--delay:300ms"><span class="check">✓</span><span>Same-day pastries baked fresh every morning.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENU / PRODUCTS ============ -->
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Our Menu</span>
+          <h2>Something sweet for every occasion</h2>
+          <p>From everyday cupcakes to showstopper celebration cakes — browse our full menu below.</p>
+        </div>
+        <div class="filter-tabs" id="filter-tabs"></div>
+        <div class="grid-4" id="product-grid">
+          <div class="skeleton" style="height:320px"></div>
+          <div class="skeleton" style="height:320px"></div>
+          <div class="skeleton" style="height:320px"></div>
+          <div class="skeleton" style="height:320px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Why Yumi's</span>
+          <h2>What makes our cakes special</h2>
+        </div>
+        <div class="grid-4">
+          <div class="card feature-card card-hover" data-reveal="up">
+            <div class="feature-icon" id="icon-leaf"></div>
+            <h3>Fresh Ingredients</h3>
+            <p>Locally sourced butter, eggs, and fruit — no shortcuts, no preservatives.</p>
+          </div>
+          <div class="card feature-card card-hover" data-reveal="up" style="--delay:80ms">
+            <div class="feature-icon" id="icon-sparkle"></div>
+            <h3>Custom Designs</h3>
+            <p>Send us your inspiration and we'll bring it to life, down to the last detail.</p>
+          </div>
+          <div class="card feature-card card-hover" data-reveal="up" style="--delay:160ms">
+            <div class="feature-icon" id="icon-truck"></div>
+            <h3>Reliable Delivery</h3>
+            <p>Careful, on-time delivery across Parañaque and nearby cities.</p>
+          </div>
+          <div class="card feature-card card-hover" data-reveal="up" style="--delay:240ms">
+            <div class="feature-icon" id="icon-shield"></div>
+            <h3>Satisfaction Guaranteed</h3>
+            <p>Not happy with your order? We'll make it right — every time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Gallery</span>
+          <h2>A peek inside our kitchen</h2>
+          <p>Recent creations from our bakers — click any photo for a closer look.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid">
+          <div class="skeleton" style="height:220px;margin-bottom:20px"></div>
+          <div class="skeleton" style="height:280px;margin-bottom:20px"></div>
+          <div class="skeleton" style="height:200px;margin-bottom:20px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Pricing Guide</span>
+          <h2>Cake sizes for every celebration</h2>
+          <p>Every cake is custom-quoted — use this as a starting guide, then tell us your vision.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card pricing-card" data-reveal="up">
+            <h3>Petite</h3>
+            <p>Serves 8–10</p>
+            <div class="price">₱1,200<span>+</span></div>
+            <ul class="pricing-list">
+              <li>6" round cake</li>
+              <li>2 flavor choices</li>
+              <li>Simple buttercream finish</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary btn-block">Get a Quote</a>
+          </div>
+          <div class="card pricing-card is-popular" data-reveal="up" style="--delay:80ms">
+            <span class="pricing-badge-popular">Most Popular</span>
+            <h3>Classic</h3>
+            <p>Serves 20–25</p>
+            <div class="price">₱2,450<span>+</span></div>
+            <ul class="pricing-list">
+              <li>8" round, 2-layer cake</li>
+              <li>Full flavor menu</li>
+              <li>Custom piping &amp; florals</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary btn-block">Get a Quote</a>
+          </div>
+          <div class="card pricing-card" data-reveal="up" style="--delay:160ms">
+            <h3>Grand</h3>
+            <p>Serves 40+</p>
+            <div class="price">₱4,200<span>+</span></div>
+            <ul class="pricing-list">
+              <li>Tiered design (2–3 tiers)</li>
+              <li>Fully custom flavor pairing</li>
+              <li>Hand-sculpted decoration</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary btn-block">Get a Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Testimonials</span>
+          <h2>Loved by our customers</h2>
+        </div>
+        <div class="testimonial-slider" id="testimonial-slider">
+          <button class="testimonial-arrow prev" aria-label="Previous testimonial">‹</button>
+          <div class="testimonial-track">
+            <div class="testimonial-slides">
+              <div class="testimonial-slide"><div class="card testimonial-card"><div class="skeleton" style="height:140px"></div></div></div>
+            </div>
+          </div>
+          <button class="testimonial-arrow next" aria-label="Next testimonial">›</button>
+          <div class="testimonial-nav"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">FAQ</span>
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq-list" id="faq-list">
+          <div class="skeleton" style="height:64px"></div>
+          <div class="skeleton" style="height:64px"></div>
+          <div class="skeleton" style="height:64px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+      <div class="container contact-inner">
+        <div>
+          <span class="eyebrow">Get in Touch</span>
+          <h2 style="margin-bottom:24px">Let's plan your next cake</h2>
+          <div class="card contact-info-card">
+            <div class="contact-info-row">
+              <span class="contact-info-icon" id="icon-map-pin"></span>
+              <div><strong>Visit Us</strong><p>568 Sampaguita Street, Multinational Village, Parañaque City</p></div>
+            </div>
+            <div class="contact-info-row">
+              <span class="contact-info-icon" id="icon-phone"></span>
+              <div><strong>Call Us</strong><p><a href="tel:+639175664237" class="link-sweep">0917-566-4237</a></p></div>
+            </div>
+            <div class="contact-info-row">
+              <span class="contact-info-icon" id="icon-mail"></span>
+              <div><strong>Email Us</strong><p><a href="mailto:hello@yumiscakeshop.com" class="link-sweep">hello@yumiscakeshop.com</a></p></div>
+            </div>
+            <div class="contact-info-row">
+              <span class="contact-info-icon" id="icon-clock"></span>
+              <div><strong>Hours</strong><p>Tue–Sun, 9AM–6PM (Closed Mondays)</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card contact-form-card">
+          <form id="contact-form" novalidate>
+            <div class="form-row-2">
+              <div class="field" data-field="name">
+                <label for="cf-name">Full Name</label>
+                <input class="input" id="cf-name" name="name" type="text" placeholder="Juan Dela Cruz" required />
+                <span class="field-error"></span>
+              </div>
+              <div class="field" data-field="email">
+                <label for="cf-email">Email</label>
+                <input class="input" id="cf-email" name="email" type="email" placeholder="you@email.com" required />
+                <span class="field-error"></span>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field" data-field="phone">
+                <label for="cf-phone">Phone (optional)</label>
+                <input class="input" id="cf-phone" name="phone" type="tel" placeholder="09xx-xxx-xxxx" />
+              </div>
+              <div class="field" data-field="subject">
+                <label for="cf-subject">Subject</label>
+                <input class="input" id="cf-subject" name="subject" type="text" placeholder="Custom cake inquiry" />
+              </div>
+            </div>
+            <div class="field" data-field="message">
+              <label for="cf-message">Message</label>
+              <textarea class="textarea" id="cf-message" name="message" placeholder="Tell us about your occasion, flavor preferences, and date needed..." required></textarea>
+              <span class="field-error"></span>
+            </div>
+            <!-- honeypot field, hidden from real users -->
+            <input type="text" name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+            <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#top" class="brand" style="margin-bottom:14px">
+            <img src="images/icons/logo-mark.svg" alt="" width="32" height="32" />
+            Yumi's Cake Shop
+          </a>
+          <p>Handcrafted cakes and pastries, baked fresh daily in Parañaque City.</p>
+          <div class="social-row" style="margin-top:18px">
+            <a href="#" aria-label="Facebook" id="icon-facebook"></a>
+            <a href="#" aria-label="Instagram" id="icon-instagram"></a>
+            <a href="#" aria-label="TikTok" id="icon-tiktok"></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="admin/login.html">Admin Login</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>568 Sampaguita Street, Multinational Village, Parañaque City</li>
+            <li><a href="tel:+639175664237">0917-566-4237</a></li>
+            <li><a href="mailto:hello@yumiscakeshop.com">hello@yumiscakeshop.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-current-year></span> Yumi's Cake Shop. All rights reserved.</span>
+        <span>Made with 🤍 in Parañaque City</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox for gallery -->
+  <div class="lightbox-overlay" id="lightbox">
+    <div class="lightbox-content"></div>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module">
+    import { icons } from './js/utils/icons.js';
+    const map = {
+      'icon-leaf': icons.leaf, 'icon-sparkle': icons.sparkle, 'icon-truck': icons.truck, 'icon-shield': icons.shield,
+      'icon-map-pin': icons.mapPin, 'icon-phone': icons.phone, 'icon-mail': icons.mail, 'icon-clock': icons.clock,
+      'icon-facebook': icons.facebook, 'icon-instagram': icons.instagram, 'icon-tiktok': icons.tiktok,
+    };
+    Object.entries(map).forEach(([id, svg]) => { const el = document.getElementById(id); if (el) el.innerHTML = svg; });
+    document.querySelectorAll('.theme-toggle').forEach((btn) => { btn.innerHTML = icons.sun + icons.moon; });
+    document.querySelector('.nav-toggle') && (document.querySelector('.nav-toggle').innerHTML = icons.menu);
+    document.querySelector('.hero-cake-card') && (document.querySelector('.hero-cake-card').innerHTML = icons.cake);
+    document.querySelectorAll('.hero-chip .chip-icon').forEach((el, i) => { el.innerHTML = i === 0 ? icons.calendar : icons.star; });
+  </script>
+</body>
+</html>

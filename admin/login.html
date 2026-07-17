@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — Yumi's Cake Shop</title>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script>
+    (function () {
+      var stored = localStorage.getItem('yumi-theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <div class="login-page">
+    <div class="card glass login-card" data-reveal="scale">
+      <div class="login-brand">
+        <img src="../images/icons/logo-mark.svg" alt="" width="32" height="32" />
+        Yumi's Cake Shop
+      </div>
+      <h1>Admin Sign In</h1>
+      <p class="subtitle">Manage products, orders, and customers.</p>
+
+      <div class="login-error" id="login-error">
+        <span id="login-error-icon"></span>
+        <span id="login-error-text">Invalid email or password.</span>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="field" data-field="email">
+          <label for="li-email">Email</label>
+          <input class="input" id="li-email" name="email" type="email" placeholder="you@yumiscakeshop.com" required autocomplete="username" />
+          <span class="field-error"></span>
+        </div>
+        <div class="field" data-field="password">
+          <label for="li-password">Password</label>
+          <input class="input" id="li-password" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password" />
+          <span class="field-error"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          <span id="login-btn-text">Sign In</span>
+        </button>
+      </form>
+
+      <p style="text-align:center;margin-top:22px;font-size:0.85rem">
+        <a href="../index.html" class="link-sweep">&larr; Back to site</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script type="module">
+    import { supabase } from '../js/supabaseClient.js';
+    import { validateForm, validators } from '../js/utils/validation.js';
+    import { icons } from '../js/utils/icons.js';
+    import { initRevealOnScroll } from '../js/components/revealOnScroll.js';
+
+    initRevealOnScroll();
+    document.getElementById('login-error-icon').innerHTML = icons.alertCircle;
+
+    // If already signed in, skip straight to the dashboard.
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session) window.location.href = 'index.html';
+    });
+
+    const form = document.getElementById('login-form');
+    const errorBox = document.getElementById('login-error');
+    const errorText = document.getElementById('login-error-text');
+    const btnText = document.getElementById('login-btn-text');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.remove('is-visible');
+
+      const isValid = validateForm(form, {
+        email: [validators.required, validators.email],
+        password: [validators.required],
+      });
+      if (!isValid) return;
+
+      btnText.textContent = 'Signing in…';
+      form.querySelector('button[type="submit"]').disabled = true;
+
+      const { error } = await supabase.auth.signInWithPassword({
+        email: form.email.value.trim(),
+        password: form.password.value,
+      });
+
+      if (error) {
+        errorText.textContent = error.message || 'Invalid email or password.';
+        errorBox.classList.add('is-visible');
+        btnText.textContent = 'Sign In';
+        form.querySelector('button[type="submit"]').disabled = false;
+        return;
+      }
+
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

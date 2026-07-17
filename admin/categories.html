@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categories — Yumi's Cake Shop Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script>
+    (function () {
+      var stored = localStorage.getItem('yumi-theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body class="admin-body">
+  <div class="admin-shell" id="admin-shell-root">
+    <main class="admin-content">
+      <div class="page-head">
+        <div><h2 style="font-size:1.6rem">Categories</h2><p>Organize your menu into categories customers can browse.</p></div>
+        <button class="btn btn-primary" id="add-btn"><span id="icon-plus"></span> Add Category</button>
+      </div>
+      <div id="table-root"></div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="category-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title" style="font-size:1.1rem">Add Category</h3>
+        <button class="btn-icon btn-ghost" data-modal-close><span id="icon-close"></span></button>
+      </div>
+      <div class="modal-body">
+        <form id="category-form">
+          <input type="hidden" name="id" />
+          <div class="field" data-field="name">
+            <label for="cat-name">Name</label>
+            <input class="input" id="cat-name" name="name" required placeholder="e.g. Celebration Cakes" />
+            <span class="field-error"></span>
+          </div>
+          <div class="field">
+            <label for="cat-description">Description</label>
+            <textarea class="textarea" id="cat-description" name="description" placeholder="Short description shown on the public menu"></textarea>
+          </div>
+          <div class="field">
+            <label for="cat-sort">Sort Order</label>
+            <input class="input" id="cat-sort" name="sort_order" type="number" value="0" />
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" id="save-btn">Save Category</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/modules/categories.js"></script>
+</body>
+</html>
