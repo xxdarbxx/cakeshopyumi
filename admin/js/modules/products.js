@@ -112,15 +112,21 @@ document.getElementById('save-btn').addEventListener('click', async () => {
   const isEdit = Boolean(form.id.value);
   if (isEdit) delete payload.slug; // keep the original slug stable on edit
 
-  const { error } = isEdit
-    ? await supabase.from('products').update(payload).eq('id', form.id.value)
-    : await supabase.from('products').insert(payload);
+  let entityId = form.id.value;
+  let error;
+  if (isEdit) {
+    ({ error } = await supabase.from('products').update(payload).eq('id', entityId));
+  } else {
+    const result = await supabase.from('products').insert(payload).select().single();
+    error = result.error;
+    entityId = result.data?.id;
+  }
 
   saveBtn.disabled = false;
   saveBtn.textContent = 'Save Product';
 
   if (error) { showToast('Could not save: ' + error.message, 'error'); return; }
-  await logActivity(isEdit ? 'update' : 'create', 'product', form.id.value, `${isEdit ? 'Updated' : 'Created'} product "${payload.name}"`);
+  await logActivity(isEdit ? 'update' : 'create', 'product', entityId, `${isEdit ? 'Updated' : 'Created'} product "${payload.name}"`);
   showToast(`Product ${isEdit ? 'updated' : 'created'}.`, 'success');
   modal.close();
   loadRows();

@@ -24,5 +24,11 @@ supabase/       schema.sql, seed.sql, and setup instructions
 ```
 
 ## Deployment
-- Push this repo to GitHub, then import it into Vercel as a static project (no build command, no output directory override needed).
-- Set the real Supabase URL in `js/config.js` before deploying.
+1. Push this repo to GitHub (`git push -u origin master`, assuming `origin` already points at your GitHub repo).
+2. In [Vercel](https://vercel.com/new), import the GitHub repo. It's a static site, so:
+   - **Framework Preset**: "Other"
+   - **Build Command**: leave empty
+   - **Output Directory**: leave as root (`.`)
+3. Make sure `js/config.js` has your real `SUPABASE_URL` committed before deploying — Vercel serves the file as-is, there's no env-var injection step for a build-less static site.
+4. In Supabase, add your Vercel domain (e.g. `https://cakeshopyumi.vercel.app`) under **Authentication → URL Configuration → Redirect URLs** so login works from production.
+5. Once live, `/admin/login.html` is reachable at `https://<your-domain>/admin/login.html` — consider it a "hidden" route (no public link to it besides the footer) rather than access-controlled by Vercel itself; all real protection comes from Supabase Auth + RLS.

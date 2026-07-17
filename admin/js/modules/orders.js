@@ -48,14 +48,24 @@ function renderItems() {
 
   itemsList.querySelectorAll('.order-item-row').forEach((rowEl) => {
     const i = Number(rowEl.dataset.i);
+
+    // Quantity/price only patch this row's subtotal + the grand total in place,
+    // rather than calling the full renderItems() rebuild — rebuilding on every
+    // keystroke would destroy and recreate the input the user is actively
+    // typing in, kicking focus out after each character.
+    const updateRowTotals = () => {
+      rowEl.querySelector('.subtotal-cell').textContent = formatCurrency(items[i].quantity * items[i].unit_price);
+      totalEl.textContent = formatCurrency(items.reduce((sum, it) => sum + it.quantity * it.unit_price, 0));
+    };
+
     rowEl.querySelector('.item-product').addEventListener('change', (e) => {
       const product = products.find((p) => p.id === e.target.value);
       items[i].product_id = e.target.value || null;
       if (product) items[i].unit_price = Number(product.price);
       renderItems();
     });
-    rowEl.querySelector('.item-qty').addEventListener('input', (e) => { items[i].quantity = Number(e.target.value) || 1; renderItems(); });
-    rowEl.querySelector('.item-price').addEventListener('input', (e) => { items[i].unit_price = Number(e.target.value) || 0; renderItems(); });
+    rowEl.querySelector('.item-qty').addEventListener('input', (e) => { items[i].quantity = Number(e.target.value) || 1; updateRowTotals(); });
+    rowEl.querySelector('.item-price').addEventListener('input', (e) => { items[i].unit_price = Number(e.target.value) || 0; updateRowTotals(); });
     rowEl.querySelector('.remove-item').addEventListener('click', () => { items.splice(i, 1); renderItems(); });
   });
 

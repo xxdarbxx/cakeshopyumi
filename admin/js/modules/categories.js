@@ -59,12 +59,18 @@ document.getElementById('save-btn').addEventListener('click', async () => {
   };
 
   const isEdit = Boolean(form.id.value);
-  const { error } = isEdit
-    ? await supabase.from('categories').update(payload).eq('id', form.id.value)
-    : await supabase.from('categories').insert(payload);
+  let entityId = form.id.value;
+  let error;
+  if (isEdit) {
+    ({ error } = await supabase.from('categories').update(payload).eq('id', entityId));
+  } else {
+    const result = await supabase.from('categories').insert(payload).select().single();
+    error = result.error;
+    entityId = result.data?.id;
+  }
 
   if (error) { showToast('Could not save: ' + error.message, 'error'); return; }
-  await logActivity(isEdit ? 'update' : 'create', 'category', form.id.value, `${isEdit ? 'Updated' : 'Created'} category "${payload.name}"`);
+  await logActivity(isEdit ? 'update' : 'create', 'category', entityId, `${isEdit ? 'Updated' : 'Created'} category "${payload.name}"`);
   showToast(`Category ${isEdit ? 'updated' : 'created'}.`, 'success');
   modal.close();
   loadRows();
