@@ -26,20 +26,26 @@ from (values
 join public.categories c on c.slug = p.cat_slug
 on conflict (slug) do update set image_url = excluded.image_url;
 
+create unique index if not exists gallery_image_url_key on public.gallery (image_url);
+
 insert into public.gallery (image_url, caption, category, sort_order) values
   ('https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?w=800&q=80&auto=format&fit=crop', 'Fresh from the oven', 'cakes', 1),
   ('https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=800&q=80&auto=format&fit=crop', 'Custom cake detailing', 'cakes', 2),
   ('https://images.unsplash.com/photo-1649773288716-4640be330759?w=800&q=80&auto=format&fit=crop', 'Hand-piped icing', 'process', 3),
   ('https://images.unsplash.com/photo-1712150183533-faf7c5c0efcd?w=800&q=80&auto=format&fit=crop', 'Finishing touches', 'process', 4),
   ('https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800&q=80&auto=format&fit=crop', 'Fresh cupcakes ready to go', 'cupcakes', 5)
-on conflict do nothing;
+on conflict (image_url) do update set caption = excluded.caption, category = excluded.category, sort_order = excluded.sort_order;
 
-insert into public.testimonials (customer_name, rating, message, is_published) values
-  ('Andrea Villanueva', 5, 'The Rose Gold Elegance cake was the centerpiece of my wedding — stunning and even better tasting than it looked.', true),
-  ('Marco Dizon', 5, 'Ordered the Midnight Chocolate Drip for my dad''s birthday. Everyone asked where we got it!', true),
-  ('Katrina Reyes', 5, 'Yumi''s cupcakes are our go-to for office celebrations. Always fresh, always beautiful.', true),
-  ('Paolo Santos', 4, 'Great flavors and very accommodating with custom requests for our anniversary cake.', true)
-on conflict do nothing;
+-- lets the insert below upsert by name instead of duplicating rows on re-run
+create unique index if not exists testimonials_customer_name_key on public.testimonials (customer_name);
+
+insert into public.testimonials (customer_name, rating, message, is_published, avatar_url) values
+  ('Andrea Villanueva', 5, 'The Rose Gold Elegance cake was the centerpiece of my wedding — stunning and even better tasting than it looked.', true, 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80&auto=format&fit=crop'),
+  ('Marco Dizon', 5, 'Ordered the Midnight Chocolate Drip for my dad''s birthday. Everyone asked where we got it!', true, 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80&auto=format&fit=crop'),
+  ('Katrina Reyes', 5, 'Yumi''s cupcakes are our go-to for office celebrations. Always fresh, always beautiful.', true, 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80&auto=format&fit=crop'),
+  ('Paolo Santos', 4, 'Great flavors and very accommodating with custom requests for our anniversary cake.', true, 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&q=80&auto=format&fit=crop')
+on conflict (customer_name) do update set
+  rating = excluded.rating, message = excluded.message, is_published = excluded.is_published, avatar_url = excluded.avatar_url;
 
 insert into public.faqs (question, answer, sort_order, is_published) values
   ('How far in advance should I order a custom cake?', 'We recommend booking custom celebration cakes at least 5-7 days in advance, especially for weekends and holidays.', 1, true),

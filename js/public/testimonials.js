@@ -30,7 +30,9 @@ export async function initTestimonials() {
       <div class="card testimonial-card">
         <div class="testimonial-stars">${icons.star.repeat(t.rating)}</div>
         <p class="testimonial-quote">"${t.message}"</p>
-        <div class="testimonial-author-avatar">${initials(t.customer_name)}</div>
+        ${t.avatar_url
+          ? `<img class="testimonial-author-avatar" src="${t.avatar_url}" alt="" style="object-fit:cover" />`
+          : `<div class="testimonial-author-avatar">${initials(t.customer_name)}</div>`}
         <strong>${t.customer_name}</strong>
       </div>
     </div>`

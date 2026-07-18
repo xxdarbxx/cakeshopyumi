@@ -71,7 +71,9 @@
         <div class="hero-visual">
           <div class="hero-blob b1 float"></div>
           <div class="hero-blob b2 float-alt"></div>
-          <div class="hero-cake-card"></div>
+          <div class="hero-cake-card">
+            <img src="https://images.unsplash.com/photo-1581745069539-1e60d7f965f4?w=700&q=80&auto=format&fit=crop" alt="An elegant celebration cake with pink rose decoration" loading="lazy" />
+          </div>
           <div class="hero-chip glass card float" style="--delay:200ms">
             <span class="chip-icon"></span>
             <span><strong>Order Confirmed</strong><span>Ready in 3 days</span></span>
@@ -386,7 +388,6 @@
     Object.entries(map).forEach(([id, svg]) => { const el = document.getElementById(id); if (el) el.innerHTML = svg; });
     document.querySelectorAll('.theme-toggle').forEach((btn) => { btn.innerHTML = icons.sun + icons.moon; });
     document.querySelector('.nav-toggle') && (document.querySelector('.nav-toggle').innerHTML = icons.menu);
-    document.querySelector('.hero-cake-card') && (document.querySelector('.hero-cake-card').innerHTML = icons.cake);
     document.querySelectorAll('.hero-chip .chip-icon').forEach((el, i) => { el.innerHTML = i === 0 ? icons.calendar : icons.star; });
   </script>
 </body>
